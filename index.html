@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Snake</h1>
+      <div class="hud">
+        <p>Score: <span id="score">0</span></p>
+        <button id="restart" type="button">Restart</button>
+      </div>
+      <p id="status" aria-live="polite">Use arrow keys or WASD to start.</p>
+      <div id="grid" class="grid" role="grid" aria-label="Snake board"></div>
+      <div class="controls" aria-label="On-screen controls">
+        <button type="button" data-dir="up">↑</button>
+        <div class="row">
+          <button type="button" data-dir="left">←</button>
+          <button type="button" data-dir="down">↓</button>
+          <button type="button" data-dir="right">→</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="snake.js"></script>
+  </body>
+</html>
