@@ -64,3 +64,26 @@ test('spawnFood selects only unoccupied cells', () => {
   const food = spawnFood(3, snake, () => 0);
   assert.deepEqual(food, { x: 0, y: 1 });
 });
+
+
+test('advanceState allows stepping into previous tail position when not eating', () => {
+  const state = {
+    size: 5,
+    snake: [
+      { x: 2, y: 2 },
+      { x: 2, y: 1 },
+      { x: 1, y: 1 },
+      { x: 1, y: 2 },
+    ],
+    direction: 'left',
+    nextDirection: 'left',
+    food: { x: 4, y: 4 },
+    score: 0,
+    gameOver: false,
+    started: true,
+  };
+
+  const next = advanceState(state, () => 0);
+  assert.equal(next.gameOver, false);
+  assert.deepEqual(next.snake[0], { x: 1, y: 2 });
+});

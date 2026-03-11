@@ -62,11 +62,13 @@ export function advanceState(state, random = Math.random) {
     nextHead.x >= state.size ||
     nextHead.y >= state.size;
 
-  if (hitsWall || isCollision(nextHead, state.snake)) {
+  const ateFood = nextHead.x === state.food.x && nextHead.y === state.food.y;
+  const bodyToCheck = ateFood ? state.snake : state.snake.slice(0, -1);
+
+  if (hitsWall || isCollision(nextHead, bodyToCheck)) {
     return { ...state, direction, gameOver: true };
   }
 
-  const ateFood = nextHead.x === state.food.x && nextHead.y === state.food.y;
   const nextSnake = [nextHead, ...state.snake];
 
   if (!ateFood) {
